@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relatório de JSON Schema — Compras API</title>
+<style>
+:root{--ok:#1a7f37;--okbg:#dafbe1;--warn:#9a6700;--warnbg:#fff8c5;--fail:#cf222e;--failbg:#ffebe9;--skip:#57606a;--skipbg:#eaeef2}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f8fa;color:#1f2328;line-height:1.5}
+main{max-width:1100px;margin:0 auto;padding:32px 20px}h1{margin:0 0 4px}h2{margin-top:40px;border-bottom:1px solid #d0d7de;padding-bottom:6px}
+.meta{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:16px;margin-top:16px}
+.meta dt{font-weight:600}.meta dd{margin:0}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.card{flex:1;min-width:150px;padding:14px;border-radius:8px;border:1px solid #d0d7de;background:#fff}
+.card b{display:block;font-size:28px}.card.ok{border-left:6px solid var(--ok)}.card.warn{border-left:6px solid var(--warn)}.card.fail{border-left:6px solid var(--fail)}.card.skip{border-left:6px solid var(--skip)}.card.total{border-left:6px solid #0969da}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d0d7de;border-radius:8px;overflow:hidden}th,td{padding:8px 10px;border-bottom:1px solid #d0d7de;text-align:left}th{background:#f6f8fa}
+.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}.badge.warn{background:var(--warnbg);color:var(--warn)}.badge.fail{background:var(--failbg);color:var(--fail)}.badge.skip{background:var(--skipbg);color:var(--skip)}
+.case{background:#fff;border:1px solid #d0d7de;border-left:6px solid;border-radius:8px;padding:4px 18px 12px;margin:18px 0}
+.case.ok{border-left-color:var(--ok)}.case.warn{border-left-color:var(--warn)}.case.fail{border-left-color:var(--fail)}.case.skip{border-left-color:var(--skip)}
+.case h3{font-size:17px}.case h4{margin:14px 0 6px;font-size:14px}
+pre{background:#0d1117;color:#e6edf3;padding:12px;border-radius:6px;overflow:auto;font-size:12.5px;max-height:420px;margin:0}
+code{font-family:ui-monospace,Consolas,monospace}.muted{color:#57606a;font-size:13px;margin:4px 0}
+li.e{color:var(--fail)}li.w{color:var(--warn)}a{color:#0969da}
+</style></head><body><main>
+<h1>Relatório de testes de JSON Schema</h1>
+<p class="muted">Conformidade das respostas da API com os schemas documentados no Swagger</p>
+<dl class="meta">
+<dt>API</dt><dd>Compras API v1.0.0 (funcionalidade: Compra)</dd>
+<dt>URL</dt><dd>http://localhost:3000</dd>
+<dt>Swagger</dt><dd>compras-api/docs/swagger.json (OpenAPI 3.0.3)</dd>
+<dt>Dados de teste</dt><dd>Produtos e Usuários — compras-api/README.md</dd>
+<dt>Execução</dt><dd>03/12/2026, 22:10:31 (America/Sao_Paulo)</dd>
+<dt>Escopo</dt><dd>Apenas verificação de JSON Schema: um caso por operação (verbo + endpoint) × status code documentado — 22 casos em 8 operações. Nenhuma outra técnica de teste foi aplicada.</dd>
+<dt>Validação</dt><dd>Tipos, <code>required</code>, <code>enum</code>, formatos (<code>date-time</code>, <code>email</code>), <code>nullable</code>, itens de arrays e propriedades não documentadas (como alerta), com <code>$ref</code> resolvido.</dd>
+</dl>
+<h2>Resumo</h2>
+<div class="cards"><div class="card total">Total<b>22</b></div><div class="card ok">PASSOU<b>20</b></div><div class="card warn">PASSOU COM ALERTAS<b>1</b></div><div class="card fail">FALHOU<b>0</b></div><div class="card skip">NÃO EXECUTADO<b>1</b></div></div>
+<h2>Casos de teste</h2>
+<table><thead><tr><th>ID</th><th>Operação</th><th>Status esperado</th><th>Status recebido</th><th>Resultado</th></tr></thead><tbody><tr><td><a href="#CT01">CT01</a></td><td><code>GET /health</code></td><td>200</td><td>200</td><td><span class="badge warn">PASSOU COM ALERTAS</span></td></tr><tr><td><a href="#CT02">CT02</a></td><td><code>GET /health</code></td><td>503</td><td>—</td><td><span class="badge skip">NÃO EXECUTADO</span></td></tr><tr><td><a href="#CT03">CT03</a></td><td><code>POST /users/register</code></td><td>201</td><td>201</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT04">CT04</a></td><td><code>POST /users/register</code></td><td>400</td><td>400</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT05">CT05</a></td><td><code>POST /users/register</code></td><td>409</td><td>409</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT06">CT06</a></td><td><code>POST /users/login</code></td><td>200</td><td>200</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT07">CT07</a></td><td><code>POST /users/login</code></td><td>400</td><td>400</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT08">CT08</a></td><td><code>POST /users/login</code></td><td>401</td><td>401</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT09">CT09</a></td><td><code>GET /products</code></td><td>200</td><td>200</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT10">CT10</a></td><td><code>GET /products/{id}</code></td><td>200</td><td>200</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT11">CT11</a></td><td><code>GET /products/{id}</code></td><td>400</td><td>400</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT12">CT12</a></td><td><code>GET /products/{id}</code></td><td>404</td><td>404</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT13">CT13</a></td><td><code>POST /purchases</code></td><td>201</td><td>201</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT14">CT14</a></td><td><code>POST /purchases</code></td><td>400</td><td>400</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT15">CT15</a></td><td><code>POST /purchases</code></td><td>401</td><td>401</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT16">CT16</a></td><td><code>POST /purchases</code></td><td>422</td><td>422</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT17">CT17</a></td><td><code>GET /purchases</code></td><td>200</td><td>200</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT18">CT18</a></td><td><code>GET /purchases</code></td><td>401</td><td>401</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT19">CT19</a></td><td><code>GET /purchases/{id}</code></td><td>200</td><td>200</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT20">CT20</a></td><td><code>GET /purchases/{id}</code></td><td>400</td><td>400</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT21">CT21</a></td><td><code>GET /purchases/{id}</code></td><td>401</td><td>401</td><td><span class="badge ok">PASSOU</span></td></tr><tr><td><a href="#CT22">CT22</a></td><td><code>GET /purchases/{id}</code></td><td>404</td><td>404</td><td><span class="badge ok">PASSOU</span></td></tr></tbody></table>
+<h2>Observações gerais</h2>
+<ul>
+<li>Nenhum schema de resposta do Swagger declara <code>required</code> (User, LoginResponse, Product, Purchase, PurchaseItem, Error). Por isso, um corpo vazio <code>{}</code> passaria na validação: o contrato é fraco para detectar campos ausentes.</li>
+<li><code>Purchase.paymentMethod</code> e <code>Purchase.status</code> são documentados como <code>string</code> livre, sem <code>enum</code>, embora a requisição restrinja <code>paymentMethod</code> a um enum.</li>
+<li><code>GET /health</code> 200 tem apenas um <code>example</code>, sem <code>schema</code>; 503 não tem conteúdo documentado.</li>
+<li>Os testes CT03 (cadastro) e CT13 (compra) criam dados no banco em memória; reiniciar a API restaura os dados de teste.</li>
+</ul>
+<h2>Detalhamento</h2>
+
+<section class="case warn" id="CT01">
+  <h3>CT01 · <code>GET /health</code> → 200 <span class="badge warn">PASSOU COM ALERTAS</span></h3>
+  <p class="muted">API saudável — Cenário: Requisição normal</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>GET http://localhost:3000/health
+(sem headers relevantes)
+
+(sem corpo)</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>Não documentado no Swagger — apenas example:
+{
+  "status": "UP",
+  "timestamp": "2026-12-01T12:00:00.000Z",
+  "uptimeSeconds": 42,
+  "checks": {
+    "database": {
+      "status": "UP",
+      "type": "in-memory",
+      "users": 10,
+      "products": 25,
+      "purchases": 40
+    },
+    "memory": {
+      "rssMB": 55.1,
+      "heapUsedMB": 12.3
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 200</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: 60ae9bb4-b816-49f4-9bac-3eccb24889ef</p>
+  <pre>{
+  "status": "UP",
+  "timestamp": "2026-12-04T01:10:30.689Z",
+  "uptimeSeconds": 92413,
+  "checks": {
+    "database": {
+      "status": "UP",
+      "type": "in-memory",
+      "users": 4,
+      "products": 8,
+      "purchases": 4
+    },
+    "memory": {
+      "rssMB": 37.71,
+      "heapUsedMB": 10.83
+    }
+  }
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <ul><li class="w">⚠️ O Swagger não define JSON Schema para esta resposta (apenas um example); comparação estrutural feita contra o example</li></ul>
+</section>
+<section class="case skip" id="CT02">
+  <h3>CT02 · <code>GET /health</code> → 503 <span class="badge skip">NÃO EXECUTADO</span></h3>
+  <p class="muted">API com problemas — Cenário: Requer que a API esteja com problemas</p>
+  <p><strong>Motivo:</strong> Não é possível provocar 503 sem derrubar/degradar dependências do servidor; fora do escopo de teste de JSON Schema. Além disso, o Swagger não documenta corpo nem schema para essa resposta.</p>
+  <h4>2. JSON Schema esperado</h4><pre>Não documentado no Swagger</pre>
+</section>
+<section class="case ok" id="CT03">
+  <h3>CT03 · <code>POST /users/register</code> → 201 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Usuário criado — Cenário: Cadastro com email novo e único</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>POST http://localhost:3000/users/register
+Content-Type: application/json
+
+{
+  "name": "Usuario Schema",
+  "email": "schema.1796346630634@email.com",
+  "password": "123456"
+}</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 201</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: 789fccee-a1c7-4c35-a135-1abf290917bf</p>
+  <pre>{
+  "id": 5,
+  "name": "Usuario Schema",
+  "email": "schema.1796346630634@email.com",
+  "createdAt": "2026-12-04T01:10:30.776Z"
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT04">
+  <h3>CT04 · <code>POST /users/register</code> → 400 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Dados inválidos — Cenário: Corpo inválido (nome curto, email inválido, senha curta)</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>POST http://localhost:3000/users/register
+Content-Type: application/json
+
+{
+  "name": "A",
+  "email": "invalido",
+  "password": "1"
+}</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "string"
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 400</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: ff67aaaf-0a02-4ed7-a154-30bb43a64590</p>
+  <pre>{
+  "error": "Dados de cadastro inválidos",
+  "details": [
+    "name é obrigatório e deve ter ao menos 2 caracteres",
+    "email é obrigatório e deve ser válido",
+    "password é obrigatório e deve ter ao menos 6 caracteres"
+  ]
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT05">
+  <h3>CT05 · <code>POST /users/register</code> → 409 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Email já cadastrado — Cenário: Email já cadastrado (maria@email.com)</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>POST http://localhost:3000/users/register
+Content-Type: application/json
+
+{
+  "name": "Maria Duplicada",
+  "email": "maria@email.com",
+  "password": "123456"
+}</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "string"
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 409</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: 51fc71e4-0603-4b17-9e67-c0b8918b54dc</p>
+  <pre>{
+  "error": "Email já cadastrado"
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT06">
+  <h3>CT06 · <code>POST /users/login</code> → 200 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Login realizado — Cenário: Credenciais válidas da Maria (README)</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>POST http://localhost:3000/users/login
+Content-Type: application/json
+
+{
+  "email": "maria@email.com",
+  "password": "123456"
+}</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "token": {
+      "type": "string"
+    },
+    "tokenType": {
+      "type": "string"
+    },
+    "expiresIn": {
+      "type": "string"
+    },
+    "user": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 200</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: fbd667a2-f405-4417-89e6-39f1a8574c25</p>
+  <pre>{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoibWFyaWFAZW1haWwuY29tIiwibmFtZSI6Ik1hcmlhIFNpbHZhIiwiaWF0IjoxNzk2MzQ2NjMwLCJleHAiOjE3OTYzNTAyMzB9.XsKQGDtJjhHtZ5QleJA55r6Ma0T_aACtpLCwSNgknCc",
+  "tokenType": "Bearer",
+  "expiresIn": "1h",
+  "user": {
+    "id": 1,
+    "name": "Maria Silva",
+    "email": "maria@email.com",
+    "createdAt": "2026-12-02T23:30:26.065Z"
+  }
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT07">
+  <h3>CT07 · <code>POST /users/login</code> → 400 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Dados inválidos — Cenário: Corpo sem o campo password</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>POST http://localhost:3000/users/login
+Content-Type: application/json
+
+{
+  "email": "maria@email.com"
+}</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "string"
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 400</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: 6914fee5-9ae6-4c9e-90f1-b237dc60eab4</p>
+  <pre>{
+  "error": "email e password são obrigatórios"
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT08">
+  <h3>CT08 · <code>POST /users/login</code> → 401 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Token ausente, inválido ou expirado — Cenário: Senha incorreta</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>POST http://localhost:3000/users/login
+Content-Type: application/json
+
+{
+  "email": "maria@email.com",
+  "password": "senhaErrada"
+}</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "string"
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 401</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: fd3be50d-63f3-4ec2-905e-6fc21083ad60</p>
+  <pre>{
+  "error": "Email ou senha inválidos"
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT09">
+  <h3>CT09 · <code>GET /products</code> → 200 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Lista de produtos — Cenário: Listagem sem filtro</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>GET http://localhost:3000/products
+(sem headers relevantes)
+
+(sem corpo)</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "integer"
+      },
+      "name": {
+        "type": "string"
+      },
+      "description": {
+        "type": "string"
+      },
+      "price": {
+        "type": "number"
+      },
+      "stock": {
+        "type": "integer"
+      },
+      "category": {
+        "type": "string"
+      }
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 200</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: 2a56c95b-f9f1-49f5-a8cc-b8a41e38cce5</p>
+  <pre>[
+  {
+    "id": 1,
+    "name": "Arroz Integral 5kg",
+    "description": "Pacote de arroz integral tipo 1",
+    "price": 29.9,
+    "stock": 48,
+    "category": "Alimentos"
+  },
+  {
+    "id": 2,
+    "name": "Feijão Carioca 1kg",
+    "description": "Feijão carioca selecionado",
+    "price": 8.49,
+    "stock": 95,
+    "category": "Alimentos"
+  },
+  {
+    "id": 3,
+    "name": "Café Torrado 500g",
+    "description": "Café torrado e moído tradicional",
+    "price": 18.75,
+    "stock": 39,
+    "category": "Bebidas"
+  },
+  {
+    "id": 4,
+    "name": "Leite Integral 1L",
+    "description": "Leite UHT integral",
+    "price": 5.29,
+    "stock": 194,
+    "category": "Bebidas"
+  },
+  {
+    "id": 5,
+    "name": "Detergente 500ml",
+    "description": "Detergente líquido neutro",
+    "price": 2.99,
+    "stock": 77,
+    "category": "Limpeza"
+  },
+  {
+    "id": 6,
+    "name": "Sabão em Pó 1kg",
+    "description": "Sabão em pó multiação",
+    "price": 15.9,
+    "stock": 30,
+    "category": "Limpeza"
+  },
+  {
+    "id": 7,
+    "name": "Papel Higiênico 12un",
+    "description": "Papel higiênico folha dupla",
+    "price": 21.5,
+    "stock": 24,
+    "category": "Higiene"
+  },
+  {
+    "id": 8,
+    "name": "Creme Dental 90g",
+    "description": "Creme dental com flúor",
+    "price": 4.79,
+    "stock": 5,
+    "category": "Higiene"
+  }
+]</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT10">
+  <h3>CT10 · <code>GET /products/{id}</code> → 200 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Produto — Cenário: Produto existente (id 1)</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>GET http://localhost:3000/products/1
+(sem headers relevantes)
+
+(sem corpo)</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "price": {
+      "type": "number"
+    },
+    "stock": {
+      "type": "integer"
+    },
+    "category": {
+      "type": "string"
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 200</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: f7c88b15-2237-496f-a4a2-c7fa990cc8b8</p>
+  <pre>{
+  "id": 1,
+  "name": "Arroz Integral 5kg",
+  "description": "Pacote de arroz integral tipo 1",
+  "price": 29.9,
+  "stock": 48,
+  "category": "Alimentos"
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT11">
+  <h3>CT11 · <code>GET /products/{id}</code> → 400 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Dados inválidos — Cenário: ID não numérico ("abc")</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>GET http://localhost:3000/products/abc
+(sem headers relevantes)
+
+(sem corpo)</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "string"
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 400</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: a0a606df-c3ea-4470-9e97-4eb44907b637</p>
+  <pre>{
+  "error": "Id de produto inválido"
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT12">
+  <h3>CT12 · <code>GET /products/{id}</code> → 404 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Recurso não encontrado — Cenário: ID inexistente (99999)</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>GET http://localhost:3000/products/99999
+(sem headers relevantes)
+
+(sem corpo)</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "string"
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 404</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: 77b8fb90-4c70-4f22-8465-ccadc1583c05</p>
+  <pre>{
+  "error": "Produto não encontrado"
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT13">
+  <h3>CT13 · <code>POST /purchases</code> → 201 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Compra realizada — Cenário: Compra válida: 1× produto 4, PIX (token da Maria)</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>POST http://localhost:3000/purchases
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs…(token truncado)
+
+{
+  "items": [
+    {
+      "productId": 4,
+      "quantity": 1
+    }
+  ],
+  "paymentMethod": "PIX"
+}</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "userId": {
+      "type": "integer"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer"
+          },
+          "productName": {
+            "type": "string"
+          },
+          "unitPrice": {
+            "type": "number"
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "subtotal": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "total": {
+      "type": "number"
+    },
+    "paymentMethod": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 201</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: adbc7465-6e9a-4942-84aa-0cfd7056f6a5</p>
+  <pre>{
+  "id": 5,
+  "userId": 1,
+  "items": [
+    {
+      "productId": 4,
+      "productName": "Leite Integral 1L",
+      "unitPrice": 5.29,
+      "quantity": 1,
+      "subtotal": 5.29
+    }
+  ],
+  "total": 5.29,
+  "paymentMethod": "PIX",
+  "status": "CONCLUIDA",
+  "createdAt": "2026-12-04T01:10:31.029Z"
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT14">
+  <h3>CT14 · <code>POST /purchases</code> → 400 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Dados inválidos — Cenário: items vazio e paymentMethod fora do enum</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>POST http://localhost:3000/purchases
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs…(token truncado)
+
+{
+  "items": [],
+  "paymentMethod": "DINHEIRO"
+}</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "string"
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 400</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: 063eb3ff-e55c-4044-a87d-d50bbb744274</p>
+  <pre>{
+  "error": "Dados da compra inválidos",
+  "details": [
+    "items é obrigatório e deve conter ao menos um produto",
+    "paymentMethod deve ser um de: PIX, CARTAO_CREDITO, CARTAO_DEBITO, BOLETO"
+  ]
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT15">
+  <h3>CT15 · <code>POST /purchases</code> → 401 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Token ausente, inválido ou expirado — Cenário: Sem header Authorization</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>POST http://localhost:3000/purchases
+Content-Type: application/json
+
+{
+  "items": [
+    {
+      "productId": 4,
+      "quantity": 1
+    }
+  ],
+  "paymentMethod": "PIX"
+}</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "string"
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 401</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: 6cdb0686-34e9-4bb2-bc3b-9979a6420164</p>
+  <pre>{
+  "error": "Token de autenticação não informado"
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT16">
+  <h3>CT16 · <code>POST /purchases</code> → 422 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Produto inexistente ou estoque insuficiente — Cenário: Estoque insuficiente: 999× produto 8</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>POST http://localhost:3000/purchases
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs…(token truncado)
+
+{
+  "items": [
+    {
+      "productId": 8,
+      "quantity": 999
+    }
+  ],
+  "paymentMethod": "PIX"
+}</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "string"
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 422</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: 91b06194-6fc6-4692-a29e-821510b56780</p>
+  <pre>{
+  "error": "Não foi possível realizar a compra",
+  "details": [
+    "Estoque insuficiente para \"Creme Dental 90g\" (disponível: 5, solicitado: 999)"
+  ]
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT17">
+  <h3>CT17 · <code>GET /purchases</code> → 200 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Compras do usuário — Cenário: Listagem com token da Maria</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>GET http://localhost:3000/purchases
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs…(token truncado)
+
+(sem corpo)</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "integer"
+      },
+      "userId": {
+        "type": "integer"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "productId": {
+              "type": "integer"
+            },
+            "productName": {
+              "type": "string"
+            },
+            "unitPrice": {
+              "type": "number"
+            },
+            "quantity": {
+              "type": "integer"
+            },
+            "subtotal": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "total": {
+        "type": "number"
+      },
+      "paymentMethod": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "createdAt": {
+        "type": "string",
+        "format": "date-time"
+      }
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 200</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: 085ae6b1-84ca-44f2-b056-b2400c264a7d</p>
+  <pre>[
+  {
+    "id": 1,
+    "userId": 1,
+    "items": [
+      {
+        "productId": 1,
+        "productName": "Arroz Integral 5kg",
+        "unitPrice": 29.9,
+        "quantity": 2,
+        "subtotal": 59.8
+      },
+      {
+        "productId": 3,
+        "productName": "Café Torrado 500g",
+        "unitPrice": 18.75,
+        "quantity": 1,
+        "subtotal": 18.75
+      }
+    ],
+    "total": 78.55,
+    "paymentMethod": "PIX",
+    "status": "CONCLUIDA",
+    "createdAt": "2026-12-02T23:30:26.134Z"
+  },
+  {
+    "id": 2,
+    "userId": 1,
+    "items": [
+      {
+        "productId": 5,
+        "productName": "Detergente 500ml",
+        "unitPrice": 2.99,
+        "quantity": 3,
+        "subtotal": 8.97
+      },
+      {
+        "productId": 7,
+        "productName": "Papel Higiênico 12un",
+        "unitPrice": 21.5,
+        "quantity": 1,
+        "subtotal": 21.5
+      }
+    ],
+    "total": 30.47,
+    "paymentMethod": "CARTAO_CREDITO",
+    "status": "CONCLUIDA",
+    "createdAt": "2026-12-02T23:30:26.134Z"
+  },
+  {
+    "id": 4,
+    "userId": 1,
+    "items": [
+      {
+        "productId": 2,
+        "productName": "Feijão Carioca 1kg",
+        "unitPrice": 8.49,
+        "quantity": 1,
+        "subtotal": 8.49
+      }
+    ],
+    "total": 8.49,
+    "paymentMethod": "PIX",
+    "status": "CONCLUIDA",
+    "createdAt": "2026-12-03T00:26:17.487Z"
+  },
+  {
+    "id": 5,
+    "userId": 1,
+    "items": [
+      {
+        "productId": 4,
+        "productName": "Leite Integral 1L",
+        "unitPrice": 5.29,
+        "quantity": 1,
+        "subtotal": 5.29
+      }
+    ],
+    "total": 5.29,
+    "paymentMethod": "PIX",
+    "status": "CONCLUIDA",
+    "createdAt": "2026-12-04T01:10:31.029Z"
+  }
+]</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT18">
+  <h3>CT18 · <code>GET /purchases</code> → 401 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Token ausente, inválido ou expirado — Cenário: Sem header Authorization</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>GET http://localhost:3000/purchases
+(sem headers relevantes)
+
+(sem corpo)</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "string"
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 401</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: 6250113f-64bc-42ce-b31a-57965289073a</p>
+  <pre>{
+  "error": "Token de autenticação não informado"
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT19">
+  <h3>CT19 · <code>GET /purchases/{id}</code> → 200 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Compra — Cenário: Compra 1 (da Maria) com token da Maria</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>GET http://localhost:3000/purchases/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs…(token truncado)
+
+(sem corpo)</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "userId": {
+      "type": "integer"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "integer"
+          },
+          "productName": {
+            "type": "string"
+          },
+          "unitPrice": {
+            "type": "number"
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "subtotal": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "total": {
+      "type": "number"
+    },
+    "paymentMethod": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 200</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: 8033556d-3dc8-4a87-9b74-8288ca3d00fa</p>
+  <pre>{
+  "id": 1,
+  "userId": 1,
+  "items": [
+    {
+      "productId": 1,
+      "productName": "Arroz Integral 5kg",
+      "unitPrice": 29.9,
+      "quantity": 2,
+      "subtotal": 59.8
+    },
+    {
+      "productId": 3,
+      "productName": "Café Torrado 500g",
+      "unitPrice": 18.75,
+      "quantity": 1,
+      "subtotal": 18.75
+    }
+  ],
+  "total": 78.55,
+  "paymentMethod": "PIX",
+  "status": "CONCLUIDA",
+  "createdAt": "2026-12-02T23:30:26.134Z"
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT20">
+  <h3>CT20 · <code>GET /purchases/{id}</code> → 400 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Dados inválidos — Cenário: ID não numérico ("abc")</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>GET http://localhost:3000/purchases/abc
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs…(token truncado)
+
+(sem corpo)</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "string"
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 400</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: 294818b0-c96f-4bcf-84b1-25988ed19a02</p>
+  <pre>{
+  "error": "Id de compra inválido"
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT21">
+  <h3>CT21 · <code>GET /purchases/{id}</code> → 401 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Token ausente, inválido ou expirado — Cenário: Token inválido</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>GET http://localhost:3000/purchases/1
+Authorization: Bearer token-invalido
+
+(sem corpo)</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "string"
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 401</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: 57a76492-e17e-4325-8637-c9b7f3ee48d6</p>
+  <pre>{
+  "error": "Token inválido ou expirado"
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+<section class="case ok" id="CT22">
+  <h3>CT22 · <code>GET /purchases/{id}</code> → 404 <span class="badge ok">PASSOU</span></h3>
+  <p class="muted">Recurso não encontrado — Cenário: Compra 3 pertence ao João (acesso com token da Maria)</p>
+  
+  <h4>1. Requisição enviada</h4>
+  <pre>GET http://localhost:3000/purchases/3
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs…(token truncado)
+
+(sem corpo)</pre>
+  <h4>2. JSON Schema esperado</h4>
+  <pre>{
+  "type": "object",
+  "properties": {
+    "error": {
+      "type": "string"
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}</pre>
+  <h4>3. Resposta recebida — status 404</h4>
+  <p class="muted">Content-Type: application/json; charset=utf-8 · X-Request-Id: 972c4d6c-8611-49e6-8f79-4007a9019662</p>
+  <pre>{
+  "error": "Compra não encontrada"
+}</pre>
+  <h4>4. Possíveis erros identificados</h4>
+  <p>Nenhum erro identificado.</p>
+</section>
+</main></body></html>

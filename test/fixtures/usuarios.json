@@ -1,0 +1,18 @@
+{
+  "cadastroValido": {
+    "name": "Usuario Automacao",
+    "emailPrefixo": "automacao",
+    "emailDominio": "email.com",
+    "password": "123456"
+  },
+  "cadastroInvalido": {
+    "name": "A",
+    "email": "invalido",
+    "password": "1"
+  },
+  "cadastroEmailExistente": {
+    "name": "Usuario Duplicado",
+    "password": "123456"
+  },
+  "senhaIncorreta": "senhaErrada"
+}

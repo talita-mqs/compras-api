@@ -1,0 +1,18 @@
+{
+  "compraValida": {
+    "items": [{ "productId": 4, "quantity": 1 }],
+    "paymentMethod": "PIX"
+  },
+  "compraInvalida": {
+    "items": [],
+    "paymentMethod": "DINHEIRO"
+  },
+  "compraEstoqueInsuficiente": {
+    "items": [{ "productId": 8, "quantity": 999 }],
+    "paymentMethod": "PIX"
+  },
+  "idCompraPropria": 1,
+  "idCompraOutroUsuario": 3,
+  "idInvalido": "abc",
+  "tokenInvalido": "token-invalido"
+}

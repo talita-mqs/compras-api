@@ -1,0 +1,35 @@
+{
+  "$comment": "O Swagger documenta GET /health 200 apenas com um example; este schema foi derivado desse example.",
+  "type": "object",
+  "required": ["status", "timestamp", "uptimeSeconds", "checks"],
+  "properties": {
+    "status": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "uptimeSeconds": { "type": "number" },
+    "checks": {
+      "type": "object",
+      "required": ["database", "memory"],
+      "properties": {
+        "database": {
+          "type": "object",
+          "required": ["status", "type", "users", "products", "purchases"],
+          "properties": {
+            "status": { "type": "string" },
+            "type": { "type": "string" },
+            "users": { "type": "integer" },
+            "products": { "type": "integer" },
+            "purchases": { "type": "integer" }
+          }
+        },
+        "memory": {
+          "type": "object",
+          "required": ["rssMB", "heapUsedMB"],
+          "properties": {
+            "rssMB": { "type": "number" },
+            "heapUsedMB": { "type": "number" }
+          }
+        }
+      }
+    }
+  }
+}
