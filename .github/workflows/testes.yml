@@ -1,0 +1,72 @@
+name: Testes automatizados
+
+# Executa quando um pull request para a main é aberto, reaberto
+# ou recebe novos commits (synchronize).
+on:
+  pull_request:
+    branches:
+      - main
+    types: [opened, synchronize, reopened]
+
+jobs:
+  testes:
+    name: Executar testes da API
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      PORT: 3000
+      BASE_URL: http://localhost:3000
+      LOG_TO_FILE: "false"
+      USER_EMAIL: ${{ secrets.USER_EMAIL }}
+      USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
+
+    steps:
+      # 1) Clona o projeto
+      - name: Clonar o projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # 2) Instala as dependências
+      - name: Instalar dependências
+        run: npm ci
+
+      # 3) Inicia a API em segundo plano
+      - name: Iniciar a API
+        run: nohup npm start > api.log 2>&1 &
+
+      # 4) Confere a cada 1 segundo se a API está de pé (GET /health)
+      - name: Aguardar a API ficar de pé
+        run: |
+          for tentativa in $(seq 1 60); do
+            if curl --silent --fail "$BASE_URL/health" > /dev/null; then
+              echo "API de pé após ${tentativa}s"
+              exit 0
+            fi
+            echo "Tentativa ${tentativa}: API ainda não respondeu, aguardando 1s..."
+            sleep 1
+          done
+          echo "A API não respondeu em /health após 60 segundos"
+          cat api.log
+          exit 1
+
+      # 5) Executa os testes (se falharem, o job falha e bloqueia o merge)
+      - name: Executar os testes
+        run: npm test
+
+      - name: Publicar relatório dos testes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-testes
+          path: relatorios/mochawesome/
+          if-no-files-found: ignore
+
+      - name: Log da API
+        if: always()
+        run: cat api.log || true
